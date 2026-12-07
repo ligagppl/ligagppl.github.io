@@ -646,9 +646,13 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 20
 
 /* ---------- GPPC Cup tab: score boards ---------- */
 .cup-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-.cup-matches { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-.cupboard { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
-.cb-no { font-weight: 600; }
+/* 2 matches per row on wide screens, 1 per row on phones */
+.cup-matches { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .cup-matches { grid-template-columns: minmax(0, 1fr); } }
+.cupboard { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.cb-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.cb-head .note { margin: 0; }
+.cb-no { font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .cb-grid { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--cols, 2), 32px); gap: 6px 4px; align-items: center; }
 .cb-team { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .cb-team span { overflow-wrap: anywhere; }

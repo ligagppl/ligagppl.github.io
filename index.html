@@ -6,7 +6,7 @@
   <title>GPPL – German Pakistan Padel Liga</title>
   <meta name="description" content="GPPL – German Pakistan Padel Liga: rules, schedule, table and the GPPC Cup.">
   <link rel="icon" href="img/gppl-logo.svg?v=1" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=92">
+  <link rel="stylesheet" href="assets/style.css?v=93">
   <style>html:not(.tabs-ready) #nav { visibility: hidden; }</style>
 </head>
 <body>
@@ -26,6 +26,7 @@
       <a href="#cup">GPPC Cup</a>
       <a href="#participants">Participants</a>
       <a href="#team">🎾 My team</a>
+      <a href="#verify">✅ Verify draw</a>
     </nav>
   </header>
 
@@ -515,6 +516,79 @@
 
 
     
+    <section id="verify">
+      <h2>✅ Verify a cup draw</h2>
+      <div class="card">
+        <p style="margin:0">Every GPPC Cup draw is calculated with SHA-256 from a <b>draw code</b> (fixed and hidden before any words are given, shown once the words are locked) and <b>seed words given by 3 or more randomly chosen people</b> – nobody can choose the result.
+          Pick a draw below to recalculate it, or check it with your own program (instructions at the bottom).</p>
+      </div>
+
+      <div class="card verify-form">
+        <div class="form-row"><label for="v-round">Draw</label><select id="v-round"></select></div>
+        <div class="form-row"><label for="v-code">Draw code</label><input type="text" id="v-code" placeholder="e.g. K7QX-2MPD"></div>
+        <div class="form-row"><label for="v-words">Seed words</label><input type="text" id="v-words" placeholder="e.g. mango lahore padel"></div>
+        <div class="form-row"><label for="v-ids">Pair IDs in the bowl</label><input type="text" id="v-ids" placeholder="e.g. 1, 2, 3, 4, 5, 6, 7, 8, 9, 10"></div>
+        <div class="form-row"><label for="v-type">Type</label>
+          <select id="v-type">
+            <option value="lucky-format">Matches – everyone plays</option>
+            <option value="classic">Matches – classic byes</option>
+            <option value="lucky">Lucky loser draw</option>
+          </select>
+        </div>
+        <div class="form-row" id="v-lucky-row" hidden><label for="v-lucky">Lucky losers</label><input type="number" id="v-lucky" min="1" value="2" style="max-width:100px"></div>
+        <button class="btn" id="v-run">Verify</button>
+      </div>
+
+      <div id="v-output"></div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Check it with your own program</h3>
+        <ol class="rules">
+          <li><b>Text:</b> the draw code without the dash, a space, then the seed words. Lowercase, keep only the letters a–z, the digits 0–9 and spaces, single spaces between words.
+            <span class="note">Code "K7QX-2MPD", words "Mango  Lahore Padel!" → "k7qx2mpd mango lahore padel"</span></li>
+          <li><b>Start list:</b> the pair IDs in the bowl, sorted from smallest to largest.</li>
+          <li><b>Shuffle:</b> for <code>i</code> = last position down to 1 (positions start at 0): take the SHA-256 hash (hex) of the text, a colon and <code>i</code>,
+            e.g. <code>"k7qx2mpd mango lahore padel:9"</code>. Read its first 12 hex characters as a number, <code>j</code> = that number mod <code>(i + 1)</code>, and swap positions <code>i</code> and <code>j</code>.
+            <span class="note">SHA-256("k7qx2mpd mango lahore padel:9") starts with 6e0f471910ca</span></li>
+          <li><b>Read the result:</b> 1st vs 2nd, 3rd vs 4th, … · byes are the pairs left at the end ·
+            in a lucky loser draw, the first pairs in the list get back in.</li>
+        </ol>
+        <p class="note">Test case: code "K7QX-2MPD", words "mango lahore padel" → pairs 1–10 shuffle to 4, 3, 7, 8, 9, 10, 1, 6, 2, 5.</p>
+        <p class="note"><b>Fingerprint:</b> the first 12 characters of the SHA-256 hash (hex) of the cleaned code, e.g. "k7qx2mpd" → 1e9f 30df 3385. It's shown before the words are given, so the code can't be swapped afterwards.</p>
+        <h3>Python</h3>
+<pre><code>import hashlib, re
+
+def gppc_draw(code, words, pair_ids):
+    text = code.replace("-", "") + " " + words
+    text = " ".join(re.sub(r"[^a-z0-9 ]", "", text.lower()).split())
+    order = sorted(pair_ids)
+    for i in range(len(order) - 1, 0, -1):
+        h = hashlib.sha256(f"{text}:{i}".encode()).hexdigest()
+        j = int(h[:12], 16) % (i + 1)
+        order[i], order[j] = order[j], order[i]
+    return order
+
+print(gppc_draw("K7QX-2MPD", "mango lahore padel", range(1, 11)))</code></pre>
+        <h3>JavaScript (Node.js)</h3>
+<pre><code>const { createHash } = require("crypto");
+
+function gppcDraw(code, words, pairIds) {
+  const text = (code.replace(/-/g, "") + " " + words).toLowerCase().replace(/[^a-z0-9 ]/g, "").split(" ").filter(Boolean).join(" ");
+  const order = [...pairIds].sort((a, b) =&gt; a - b);
+  for (let i = order.length - 1; i &gt; 0; i--) {
+    const h = createHash("sha256").update(`${text}:${i}`).digest("hex");
+    const j = parseInt(h.slice(0, 12), 16) % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+console.log(gppcDraw("K7QX-2MPD", "mango lahore padel", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));</code></pre>
+      </div>
+    </section>
+
+
+    
     <section id="participants">
       <h2>👥 Participants</h2>
       <div id="participants-body"></div>
@@ -530,11 +604,11 @@
 
   <footer>GPPL – German Pakistan Padel Liga 🇩🇪🇵🇰</footer>
 
-  <script src="assets/data.js?v=67"></script>
+  <script src="assets/data.js?v=68"></script>
   <script src="assets/pairs-loader.js?v=11"></script>
   <script src="assets/league.js?v=19"></script>
   <script src="assets/store.js?v=7"></script>
-  <script src="assets/app.js?v=84"></script>
+  <script src="assets/app.js?v=85"></script>
   <script src="assets/share-image.js?v=19"></script>
   <script src="assets/team.js?v=92"></script>
 </body>
