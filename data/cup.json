@@ -1,3 +1,70 @@
 {
-  "rounds": []
+  "rounds": [
+    {
+      "name": "Round 1",
+      "type": "matches",
+      "matches": [
+        {
+          "a": 10,
+          "b": 9
+        },
+        {
+          "a": 4,
+          "b": 7
+        },
+        {
+          "a": 8,
+          "b": 12
+        },
+        {
+          "a": 2,
+          "b": 11
+        },
+        {
+          "a": 13,
+          "b": 5
+        },
+        {
+          "a": 1,
+          "b": 6
+        }
+      ],
+      "byes": [
+        3
+      ],
+      "code": "RUQ4-9B5A",
+      "codeFingerprint": "1ad3 be39 f028",
+      "words": "padel apple egal stay",
+      "entrants": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "labels": {
+        "1": "Sting Smashers",
+        "2": "Kaantay Walay Phool",
+        "3": "Unforced Terrors",
+        "4": "Vibora Vipers",
+        "5": "Padel to the Metal",
+        "6": "Spin Reapers",
+        "7": "Mavericks",
+        "8": "Bandeja Bandits",
+        "9": "Racket Scientists",
+        "10": "Patience & Placement",
+        "11": "Sheesha Torr",
+        "12": "Not Fast, Just Furious",
+        "13": "The Slicing Duo"
+      }
+    }
+  ]
 }
