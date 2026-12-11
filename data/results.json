@@ -386,5 +386,24 @@
       ]
     ],
     "link": "https://app.playtomic.com/matches/5d1f5020-cf16-4af0-aab2-ca5a2f0f7601?utm_source=app_ios&utm_medium=copy_link&utm_campaign=share&product_type=community_match"
+  },
+  {
+    "a": 11,
+    "b": 13,
+    "sets": [
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        10,
+        7
+      ]
+    ],
+    "link": "https://app.playtomic.com/matches/b0ee1b64-c42e-4fb2-92b0-91e9d5f66796?utm_medium=copy_link&utm_source=app_ios&product_type=community_match&utm_campaign=share"
   }
 ]
