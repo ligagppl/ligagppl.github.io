@@ -14,7 +14,18 @@
         },
         {
           "a": 8,
-          "b": 12
+          "b": 12,
+          "sets": [
+            [
+              7,
+              6
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "link": "https://app.playtomic.com/matches/0bd06986-55f4-4039-831b-68a43696a30c?utm_medium=copy_link&utm_source=app_ios&utm_campaign=share&product_type=community_match"
         },
         {
           "a": 2,
